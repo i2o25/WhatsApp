@@ -1,0 +1,1106 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow-x: hidden;
+    color: #333;
+}
+
+/* Floating particles animation */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: float 15s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Header */
+header {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 20px 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    animation: slideDown 1s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #25D366 0%, #128C7E 50%, #075E54 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulse 2s infinite;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-shadow: 0 2px 4px rgba(37, 211, 102, 0.3);
+    letter-spacing: 1px;
+    font-family: 'Cairo', sans-serif;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Country Flags Styles */
+.flags-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 15px;
+}
+
+.flag {
+    width: 40px;
+    height: 28px;
+    border-radius: 4px;
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.15),
+        0 2px 4px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-clip: padding-box;
+}
+
+.flag:hover {
+    transform: scale(1.2) translateY(-4px) rotateY(12deg) rotateX(5deg);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.25),
+        0 4px 10px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    z-index: 10;
+}
+
+.flag::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.4) 30%, 
+        rgba(255, 255, 255, 0.8) 50%, 
+        rgba(255, 255, 255, 0.4) 70%, 
+        transparent
+    );
+    transition: left 0.8s ease;
+}
+
+.flag:hover::after {
+    left: 100%;
+}
+
+.flag::before {
+    z-index: 1;
+}
+
+/* Saudi Arabia Flag */
+.flag-sa {
+    background: linear-gradient(135deg, #006C35 0%, #004d26 50%, #006C35 100%);
+    position: relative;
+}
+
+.flag-sa::before {
+    content: '⚔️';
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.flag-sa::after {
+    content: 'لا إله إلا الله';
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    z-index: 2;
+}
+
+/* UAE Flag */
+.flag-ae {
+    background: linear-gradient(to bottom, 
+        #FF0000 0%, #FF0000 33.33%, 
+        #FFFFFF 33.33%, #FFFFFF 66.66%, 
+        #000000 66.66%, #000000 100%);
+    position: relative;
+}
+
+.flag-ae::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28%;
+    height: 100%;
+    background: linear-gradient(135deg, #00732F 0%, #005a24 50%, #00732F 100%);
+    box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Egypt Flag */
+.flag-eg {
+    background: linear-gradient(to bottom, 
+        #CE1126 0%, #CE1126 33.33%, 
+        #FFFFFF 33.33%, #FFFFFF 66.66%, 
+        #000000 66.66%, #000000 100%);
+    position: relative;
+}
+
+.flag-eg::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 8px;
+    background: radial-gradient(circle, #FFD700 30%, #FFA500 70%);
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.flag-eg::after {
+    content: '';
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 4px;
+    background: #B8860B;
+    border-radius: 0 0 50% 50%;
+    z-index: 2;
+}
+
+/* Kuwait Flag */
+.flag-kw {
+    background: linear-gradient(to bottom, 
+        #007A3D 0%, #007A3D 33.33%, 
+        #FFFFFF 33.33%, #FFFFFF 66.66%, 
+        #CE1126 66.66%, #CE1126 100%);
+    position: relative;
+}
+
+.flag-kw::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 14px solid #000000;
+    filter: drop-shadow(1px 0 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Jordan Flag */
+.flag-jo {
+    background: linear-gradient(to bottom, 
+        #000000 0%, #000000 33.33%, 
+        #FFFFFF 33.33%, #FFFFFF 66.66%, 
+        #007A3D 66.66%, #007A3D 100%);
+    position: relative;
+}
+
+.flag-jo::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 16px solid #CE1126;
+    filter: drop-shadow(1px 0 2px rgba(0, 0, 0, 0.2));
+}
+
+.flag-jo::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #FFFFFF 40%, #E0E0E0 100%);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    z-index: 2;
+}
+
+/* Lebanon Flag */
+.flag-lb {
+    background: linear-gradient(to bottom, 
+        #ED1C24 0%, #ED1C24 25%, 
+        #FFFFFF 25%, #FFFFFF 75%, 
+        #ED1C24 75%, #ED1C24 100%);
+    position: relative;
+}
+
+.flag-lb::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 10px;
+    background: linear-gradient(to bottom, #228B22 0%, #006400 50%, #228B22 100%);
+    clip-path: polygon(50% 0%, 40% 20%, 20% 20%, 30% 35%, 10% 50%, 30% 50%, 20% 70%, 40% 70%, 50% 90%, 60% 70%, 80% 70%, 70% 50%, 90% 50%, 70% 35%, 80% 20%, 60% 20%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Iraq Flag */
+.flag-iq {
+    background: linear-gradient(to bottom, #CE1126 0%, #CE1126 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #000000 66.66%, #000000 100%);
+    position: relative;
+}
+
+.flag-iq::before {
+    content: 'الله أكبر';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 6px;
+    color: #00A651;
+    font-weight: bold;
+}
+
+/* Morocco Flag */
+.flag-ma {
+    background: linear-gradient(135deg, #C1272D 0%, #a01e26 50%, #C1272D 100%);
+    position: relative;
+}
+
+.flag-ma::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #006233 0%, #004d26 50%, #006233 100%);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Algeria Flag */
+.flag-dz {
+    background: linear-gradient(to right, 
+        #006233 0%, #006233 50%, 
+        #FFFFFF 50%, #FFFFFF 100%);
+    position: relative;
+}
+
+.flag-dz::before {
+    content: '';
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: #D21034;
+    border-radius: 50% 0 50% 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.flag-dz::after {
+    content: '';
+    position: absolute;
+    top: 55%;
+    left: 52%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    background: #D21034;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    z-index: 2;
+}
+
+/* Libya Flag */
+.flag-ly {
+    background: linear-gradient(to bottom, #E70013 0%, #E70013 33.33%, #000000 33.33%, #000000 66.66%, #239E46 66.66%, #239E46 100%);
+    position: relative;
+}
+
+.flag-ly::before {
+    content: '☪⭐';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 8px;
+    color: #FFFFFF;
+}
+
+/* Oman Flag */
+.flag-om {
+    background: linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 33.33%, #ED1C24 33.33%, #ED1C24 66.66%, #00A651 66.66%, #00A651 100%);
+    position: relative;
+}
+
+.flag-om::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30%;
+    height: 100%;
+    background: #ED1C24;
+}
+
+.flag-om::after {
+    content: '⚔️';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 8px;
+}
+
+/* Yemen Flag */
+.flag-ye {
+    background: linear-gradient(to bottom, #CE1126 0%, #CE1126 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #000000 66.66%, #000000 100%);
+    position: relative;
+}
+
+/* Germany Flag */
+.flag-de {
+    background: linear-gradient(to bottom, 
+        #000000 0%, #000000 33.33%, 
+        #DD0000 33.33%, #DD0000 66.66%, 
+        #FFCE00 66.66%, #FFCE00 100%);
+    position: relative;
+}
+
+/* France Flag */
+.flag-fr {
+    background: linear-gradient(to right, 
+        #0055A4 0%, #0055A4 33.33%, 
+        #FFFFFF 33.33%, #FFFFFF 66.66%, 
+        #EF4135 66.66%, #EF4135 100%);
+    position: relative;
+}
+
+/* United Kingdom Flag */
+.flag-gb {
+    background: #012169;
+    position: relative;
+}
+
+.flag-gb::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(45deg, transparent 40%, #FFFFFF 40%, #FFFFFF 45%, transparent 45%),
+        linear-gradient(-45deg, transparent 40%, #FFFFFF 40%, #FFFFFF 45%, transparent 45%),
+        linear-gradient(90deg, transparent 45%, #FFFFFF 45%, #FFFFFF 55%, transparent 55%),
+        linear-gradient(0deg, transparent 45%, #FFFFFF 45%, #FFFFFF 55%, transparent 55%);
+}
+
+.flag-gb::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(45deg, transparent 42%, #C8102E 42%, #C8102E 43%, transparent 43%),
+        linear-gradient(-45deg, transparent 42%, #C8102E 42%, #C8102E 43%, transparent 43%),
+        linear-gradient(90deg, transparent 47%, #C8102E 47%, #C8102E 53%, transparent 53%);
+    z-index: 2;
+}
+
+/* Italy Flag */
+.flag-it {
+    background: linear-gradient(to right, 
+        #009246 0%, #009246 33.33%, 
+        #FFFFFF 33.33%, #FFFFFF 66.66%, 
+        #CE2B37 66.66%, #CE2B37 100%);
+    position: relative;
+}
+
+/* Spain Flag */
+.flag-es {
+    background: linear-gradient(to bottom, 
+        #AA151B 0%, #AA151B 25%, 
+        #F1BF00 25%, #F1BF00 75%, 
+        #AA151B 75%, #AA151B 100%);
+    position: relative;
+}
+
+.flag-es::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 30%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 6px;
+    background: #AA151B;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Netherlands Flag */
+.flag-nl {
+    background: linear-gradient(to bottom, 
+        #AE1C28 0%, #AE1C28 33.33%, 
+        #FFFFFF 33.33%, #FFFFFF 66.66%, 
+        #21468B 66.66%, #21468B 100%);
+    position: relative;
+}
+
+/* Sweden Flag */
+.flag-se {
+    background: #006AA7;
+    position: relative;
+}
+
+.flag-se::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 35%;
+    width: 4px;
+    height: 100%;
+    background: #FECC00;
+}
+
+.flag-se::after {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #FECC00;
+    z-index: 2;
+}
+
+/* Switzerland Flag */
+.flag-ch {
+    background: #FF0000;
+    position: relative;
+}
+
+.flag-ch::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3px;
+    height: 12px;
+    background: #FFFFFF;
+}
+
+.flag-ch::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 3px;
+    background: #FFFFFF;
+    z-index: 2;
+}
+
+/* United States Flag */
+.flag-us {
+    background: linear-gradient(to bottom,
+        #B22234 0%, #B22234 7.69%,
+        #FFFFFF 7.69%, #FFFFFF 15.38%,
+        #B22234 15.38%, #B22234 23.07%,
+        #FFFFFF 23.07%, #FFFFFF 30.76%,
+        #B22234 30.76%, #B22234 38.45%,
+        #FFFFFF 38.45%, #FFFFFF 46.14%,
+        #B22234 46.14%, #B22234 53.83%,
+        #FFFFFF 53.83%, #FFFFFF 61.52%,
+        #B22234 61.52%, #B22234 69.21%,
+        #FFFFFF 69.21%, #FFFFFF 76.90%,
+        #B22234 76.90%, #B22234 84.59%,
+        #FFFFFF 84.59%, #FFFFFF 92.28%,
+        #B22234 92.28%, #B22234 100%);
+    position: relative;
+}
+
+.flag-us::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 53.8%;
+    background: #3C3B6E;
+}
+
+.flag-us::after {
+    content: '⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 13px;
+    font-size: 2px;
+    color: #FFFFFF;
+    line-height: 2px;
+    letter-spacing: 0.5px;
+    word-spacing: -1px;
+    overflow: hidden;
+    z-index: 2;
+}
+
+/* Flags animation */
+@keyframes flagWave {
+    0%, 100% { transform: translateY(0px) rotateX(0deg); }
+    50% { transform: translateY(-4px) rotateX(5deg); }
+}
+
+@keyframes flagShimmer {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+    100% { filter: brightness(1); }
+}
+
+.flags-container .flag:nth-child(1) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 0s; }
+.flags-container .flag:nth-child(2) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 0.2s; }
+.flags-container .flag:nth-child(3) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 0.4s; }
+.flags-container .flag:nth-child(4) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 0.6s; }
+.flags-container .flag:nth-child(5) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 0.8s; }
+.flags-container .flag:nth-child(6) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 1s; }
+.flags-container .flag:nth-child(7) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 1.2s; }
+.flags-container .flag:nth-child(8) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 1.4s; }
+.flags-container .flag:nth-child(9) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 1.6s; }
+.flags-container .flag:nth-child(10) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 1.8s; }
+.flags-container .flag:nth-child(11) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 2s; }
+.flags-container .flag:nth-child(12) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 2.2s; }
+.flags-container .flag:nth-child(13) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 2.4s; }
+.flags-container .flag:nth-child(14) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 2.6s; }
+.flags-container .flag:nth-child(15) { animation: flagWave 3s ease-in-out infinite, flagShimmer 4s ease-in-out infinite; animation-delay: 2.8s; }
+
+/* Hero Section */
+.hero {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 100px 0;
+}
+
+.hero-content {
+    animation: fadeInUp 1.5s ease-out 0.5s both;
+}
+
+@keyframes fadeInUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    animation: fadeInUp 1.5s ease-out 0.8s both;
+}
+
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(45deg, #25D366, #128C7E);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    animation: fadeInUp 1.5s ease-out 1.1s both;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+}
+
+/* Features Section */
+.features {
+    background: white;
+    padding: 100px 0;
+    position: relative;
+    z-index: 5;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 60px;
+    color: #333;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(45deg, #25D366, #128C7E);
+    border-radius: 2px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.feature-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(45deg, #25D366, #128C7E);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Pricing Section */
+.pricing {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 100px 0;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.pricing-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.pricing-card.featured {
+    transform: scale(1.05);
+    border: 3px solid #25D366;
+}
+
+.pricing-card.featured::before {
+    content: 'الأكثر طلباً';
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: #25D366;
+    color: white;
+    padding: 5px 40px;
+    transform: rotate(45deg);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #25D366;
+    margin: 20px 0;
+}
+
+.price-currency {
+    font-size: 1.5rem;
+    vertical-align: top;
+}
+
+/* Contact Section */
+.contact {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.contact-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: #25D366;
+    color: white;
+    padding: 20px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.3rem;
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    margin-top: 30px;
+}
+
+.contact-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-icon {
+    font-size: 1.5rem;
+    animation: shake 1s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .features-grid,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .pricing-card.featured {
+        transform: none;
+    }
+    
+    .logo {
+        font-size: 2rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .logo svg {
+        width: 45px !important;
+        height: 45px !important;
+    }
+    
+    .flags-container {
+        gap: 4px;
+        margin-right: 0;
+        margin-top: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 300px;
+    }
+    
+    .flag {
+        width: 32px;
+        height: 22px;
+    }
+    
+    .flag::before,
+    .flag::after {
+        font-size: 8px !important;
+    }
+    
+    .flag-sa::after {
+        font-size: 4px !important;
+    }
+    
+    .flag-eg::before {
+        width: 8px !important;
+        height: 6px !important;
+    }
+    
+    .flag-eg::after {
+        width: 6px !important;
+        height: 3px !important;
+    }
+    
+    .flag-lb::before {
+        width: 6px !important;
+        height: 8px !important;
+    }
+    
+    .flag-ma::before {
+        width: 8px !important;
+        height: 8px !important;
+    }
+    
+    .flag-se::before,
+    .flag-se::after {
+        width: 3px !important;
+        height: auto !important;
+    }
+    
+    .flag-ch::before {
+        width: 2px !important;
+        height: 8px !important;
+    }
+    
+    .flag-ch::after {
+        width: 8px !important;
+        height: 2px !important;
+    }
+    
+    .flag-us::before {
+        width: 38% !important;
+        height: 50% !important;
+    }
+    
+    .flag-us::after {
+        font-size: 1.5px !important;
+        width: 12px !important;
+        height: 10px !important;
+        line-height: 1.5px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.8rem;
+    }
+    
+    .logo svg {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    
+    .flags-container {
+        gap: 2px;
+        max-width: 280px;
+    }
+    
+    .flag {
+        width: 26px;
+        height: 18px;
+    }
+    
+    .flag::before,
+    .flag::after {
+        font-size: 6px !important;
+    }
+    
+    .flag-sa::after {
+        font-size: 3px !important;
+    }
+    
+    .flag-eg::before {
+        width: 6px !important;
+        height: 4px !important;
+    }
+    
+    .flag-eg::after {
+        width: 4px !important;
+        height: 2px !important;
+    }
+    
+    .flag-lb::before {
+        width: 4px !important;
+        height: 6px !important;
+    }
+    
+    .flag-ma::before {
+        width: 6px !important;
+        height: 6px !important;
+    }
+    
+    .flag-se::before,
+    .flag-se::after {
+        width: 2px !important;
+        height: auto !important;
+    }
+    
+    .flag-ch::before {
+        width: 2px !important;
+        height: 6px !important;
+    }
+    
+    .flag-ch::after {
+        width: 6px !important;
+        height: 2px !important;
+    }
+    
+    .flag-us::before {
+        width: 36% !important;
+        height: 48% !important;
+    }
+    
+    .flag-us::after {
+        font-size: 1px !important;
+        width: 9px !important;
+        height: 8px !important;
+        line-height: 1px !important;
+        letter-spacing: 0.2px !important;
+    }
+}
+
+/* Scroll animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
